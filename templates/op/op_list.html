@@ -1,0 +1,30 @@
+<h2>{{ title }} OP List</h2>
+
+{% if user.is_authenticated %}
+<a href="{% url 'register_op' %}">➕ Register OP</a>
+{% endif %}
+
+<table border="1">
+<tr>
+    <th>Patient</th>
+    <th>Visit Date</th>
+    <th>Valid Until</th>
+    {% if user.is_authenticated %}<th>Actions</th>{% endif %}
+</tr>
+
+{% for op in ops %}
+<tr>
+    <td>{{ op.patient.name }}</td>
+    <td>{{ op.visit_date }}</td>
+    <td>{{ op.valid_until }}</td>
+
+    {% if user.is_authenticated %}
+    <td>
+        <a href="{% url 'edit_op' op.id %}">Edit</a> |
+        <a href="{% url 'renew_op' op.id %}">Renew</a> |
+        <a href="{% url 'delete_op' op.id %}">Delete</a>
+    </td>
+    {% endif %}
+</tr>
+{% endfor %}
+</table>

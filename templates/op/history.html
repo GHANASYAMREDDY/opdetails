@@ -1,0 +1,10 @@
+{% extends 'op/base.html' %}
+{% block content %}
+<h3>OP History – {{ patient.name }}</h3>
+
+<ul>
+{% for v in patient.visits.all %}
+<li>{{ v.op_number }} – {{ v.op_date }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

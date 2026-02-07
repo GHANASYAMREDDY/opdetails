@@ -1,0 +1,141 @@
+{#{% extends 'op/base.html' %}#}
+{##}
+{#{% block content %}#}
+{##}
+{#<div class="card shadow-lg border-0">#}
+{#    <div class="card-header bg-primary text-white">#}
+{#        <h4 class="mb-0">🏥 Register OP Patient</h4>#}
+{#    </div>#}
+{##}
+{#    <div class="card-body">#}
+{##}
+{#        <form method="post">#}
+{#            {% csrf_token %}#}
+{##}
+{#            <div class="row">#}
+{##}
+{#                <!-- Patient Name -->#}
+{#                <div class="col-md-4 mb-3">#}
+{#                    <label class="form-label">Patient Name</label>#}
+{#                    {{ form.name }}#}
+{#                </div>#}
+{##}
+{#                <!-- Age -->#}
+{#                <div class="col-md-2 mb-3">#}
+{#                    <label class="form-label">Age</label>#}
+{#                    {{ form.age }}#}
+{#                </div>#}
+{##}
+{#                <!-- Gender -->#}
+{#                <div class="col-md-2 mb-3">#}
+{#                    <label class="form-label">Gender</label>#}
+{#                    {{ form.gender }}#}
+{#                </div>#}
+{##}
+{#                <!-- Phone -->#}
+{#                <div class="col-md-4 mb-3">#}
+{#                    <label class="form-label">Phone</label>#}
+{#                    {{ form.phone }}#}
+{#                </div>#}
+{##}
+{#                <!-- Address -->#}
+{#                <div class="col-md-6 mb-3">#}
+{#                    <label class="form-label">Address</label>#}
+{#                    {{ form.address }}#}
+{#                </div>#}
+{##}
+{#                <!-- OP Visit Date -->#}
+{#                <div class="col-md-3 mb-3">#}
+{#                    <label class="form-label">OP Date</label>#}
+{#                    {{ opvisit_form.visit_date }}#}
+{#                </div>#}
+{##}
+{#            </div>#}
+{##}
+{#            <div class="text-end">#}
+{#                <button type="submit" class="btn btn-success px-4">#}
+{#                    Save OP#}
+{#                </button>#}
+{#            </div>#}
+{##}
+{#        </form>#}
+{##}
+{#    </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{% extends 'op/base.html' %}
+
+{% block content %}
+
+<div class="container-fluid px-2 px-md-4">
+
+    <div class="card shadow border-0 my-3 my-md-4">
+
+        <!-- Header -->
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                🏥 OP Patient Registration
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="row g-3">
+
+                    <!-- Patient Name -->
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-semibold">Patient Name</label>
+                        {{ form.name }}
+                    </div>
+
+                    <!-- Age -->
+                    <div class="col-6 col-md-2">
+                        <label class="form-label fw-semibold">Age</label>
+                        {{ form.age }}
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="col-6 col-md-2">
+                        <label class="form-label fw-semibold">Gender</label>
+                        {{ form.gender }}
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-semibold">Phone</label>
+                        {{ form.phone }}
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Address</label>
+                        {{ form.address }}
+                    </div>
+
+                    <!-- OP Date -->
+                    <div class="col-12 col-md-3">
+                        <label class="form-label fw-semibold">OP Visit Date</label>
+                        {{ opvisit_form.visit_date }}
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-success px-4 py-2">
+                        💾 Save OP
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

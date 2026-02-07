@@ -1,0 +1,9 @@
+<h2>Hospital OP Slip</h2>
+<p>OP No: {{ visit.op_number }}</p>
+<p>Name: {{ visit.patient.name }}</p>
+<p>Date: {{ visit.op_date }}</p>
+<p>Valid Till: {{ visit.valid_till }}</p>
+
+<script>
+window.print();
+</script>
