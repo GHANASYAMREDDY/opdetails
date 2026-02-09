@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-cnk*dsqfw+b2u_apl6fjv16sr(uz%6t_es+r%0wk4a#802wxb!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -113,6 +113,7 @@ TIME_ZONE = 'Asia/Kolkata'
 USE_TZ = True
 
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/op/today/'
